@@ -73,7 +73,7 @@ docker build -t timegrapher-ci:local .
 bash smoke.sh
 ```
 
-The browser test uses a temporary Chrome profile and a simulated microphone. Bump `cacheName` in [public/sw.js](public/sw.js) when changing cached app files. Close all app tabs and reopen after the new worker downloads.
+The browser test uses a temporary Chrome profile and a simulated microphone. Bump `cacheName` in [public/sw.js](public/sw.js) when changing cached app files. Reload after the new worker activates to display updated content. Open tabs keep their current screen until reloaded.
 
 [GitHub Actions](.github/workflows/ci.yml) checks pull requests and every push to `main`. Railway waits for CI before deploying from GitHub. Keep the push trigger unfiltered so every production commit gets a check.
 

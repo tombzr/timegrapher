@@ -10,7 +10,8 @@ const browser = await chromium.launch({
   ],
 });
 try {
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.setDefaultTimeout(15000);
@@ -53,8 +54,26 @@ try {
     async () =>
       (await navigator.serviceWorker.ready).active.state === "activated",
   );
+  // A new worker must take over even if another app tab is still open.
+  const second = await context.newPage();
+  await second.goto(process.argv[2]);
+  await second.waitForSelector("#privacy");
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.register("/sw.js?update-test");
+  });
+  for (const tab of [page, second]) {
+    await tab.waitForFunction(() => {
+      const worker = navigator.serviceWorker.controller;
+      return (
+        worker?.scriptURL.endsWith("?update-test") &&
+        worker.state === "activated"
+      );
+    });
+  }
+  await second.close();
   await page.context().setOffline(true);
   await page.reload();
+  assert.ok(await support.isVisible());
   await page.waitForFunction(
     () => document.querySelector("#bph").value === "28800",
   );
