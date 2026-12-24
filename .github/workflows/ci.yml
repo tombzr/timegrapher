@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Timing engine and offline PWA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check JavaScript and timing calculations
+        run: |
+          for file in public/*.js public/*.mjs; do node --check "$file"; done
+          node test.mjs
+      - name: Install browser test driver
+        run: npm ci --ignore-scripts
+      - name: Build and test production image
+        run: |
+          docker build -t timegrapher-ci:local .
+          bash smoke.sh

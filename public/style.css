@@ -234,8 +234,17 @@ footer {
   font-size: 13px;
   color: #636d69;
 }
-footer button {
+#install {
   margin-left: auto;
+}
+footer a {
+  color: inherit;
+  font-weight: 600;
+}
+footer {
+  flex-wrap: wrap;
+}
+footer button {
   background: none;
   border: none;
   text-decoration: underline;
@@ -357,5 +366,23 @@ dialog form {
     position: static;
     width: 100%;
     max-height: none;
+  }
+}
+
+#remember {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin-right: 8px;
+}
+@media (max-width: 530px) {
+  footer span:first-child {
+    width: 100%;
+  }
+  #install {
+    margin-left: 0;
+  }
+  footer {
+    justify-content: space-between;
   }
 }
