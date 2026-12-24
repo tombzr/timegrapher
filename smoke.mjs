@@ -38,7 +38,8 @@ try {
   await page.click(".primary");
   await page.selectOption("#bph", "28800");
   await page.waitForFunction(
-    async () => !!(await navigator.serviceWorker.getRegistration())?.active,
+    async () =>
+      (await navigator.serviceWorker.ready).active.state === "activated",
   );
   await page.context().setOffline(true);
   await page.reload();
