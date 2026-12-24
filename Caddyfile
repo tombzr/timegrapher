@@ -1,0 +1,8 @@
+:{$PORT:8080} {
+ root * /srv
+ encode gzip
+ header Cache-Control "no-cache"
+ header Permissions-Policy "microphone=(self)"
+ header Content-Security-Policy "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+ file_server
+}

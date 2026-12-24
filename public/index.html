@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Timegrapher · Mechanical watch timing</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/192.png" />
+    <link rel="apple-touch-icon" href="/192.png" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/192.png" alt="" width="39" />
+        <h1>Timegrapher</h1>
+        <button id="historyBtn"><i data-icon="history"></i>History</button
+        ><button id="help" aria-label="Guide"><i data-icon="help"></i></button>
+      </header>
+      <section>
+        <div class="top">
+          <b id="status">Standby</b><span id="signal">Input</span
+          ><meter id="level" min="0" max="1" value="0"></meter
+          ><time id="timer">00:00</time>
+        </div>
+        <div class="metrics">
+          <article>
+            <label><i data-icon="rate"></i>Rate</label
+            ><strong id="rate">—</strong> s/d
+          </article>
+          <article>
+            <label><i data-icon="amp"></i>Amplitude</label
+            ><strong id="amp">—</strong> °
+          </article>
+          <article>
+            <label><i data-icon="beat"></i>Beat error</label
+            ><strong id="beat">—</strong> ms
+          </article>
+        </div>
+        <div class="graph">
+          <canvas></canvas>
+          <div id="message">Start measuring to see the timing trace</div>
+        </div>
+        <div class="scale">
+          <span id="freq">Auto BPH</span><span id="lift">52° lift</span
+          ><span id="range">±5 ms</span
+          ><select id="window" aria-label="Trace duration">
+            <option value="15">15 s</option>
+            <option selected value="30">30 s</option>
+            <option value="60">60 s</option>
+          </select>
+        </div>
+      </section>
+      <form id="controls">
+        <label
+          >Microphone<select id="mic">
+            <option value="">Default microphone</option>
+          </select></label
+        >
+        <label
+          >Beat rate<select id="bph">
+            <option value="0">Auto detect</option>
+          </select></label
+        >
+        <label
+          >Lift angle (°)<input
+            id="angle"
+            type="number"
+            min="20"
+            max="80"
+            step=".1"
+            required
+            value="52"
+        /></label>
+        <label
+          >Position<select id="position">
+            <option>Dial up</option>
+            <option>Dial down</option>
+            <option>Crown up</option>
+            <option>Crown down</option>
+            <option>Crown left</option>
+            <option>Crown right</option>
+          </select></label
+        >
+        <div class="actions">
+          <button type="button" id="settings">
+            <i data-icon="settings"></i>Setup</button
+          ><button type="button" id="save" disabled>
+            <i data-icon="save"></i>Save reading</button
+          ><button id="start"><i data-icon="play"></i>Start measuring</button>
+        </div>
+      </form>
+      <footer>
+        <span><i data-icon="lock"></i>Audio stays on this device</span
+        ><button id="install">Install app</button><span>v0.1 · Beta</span>
+      </footer>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <h2></h2>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
