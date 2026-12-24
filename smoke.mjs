@@ -25,8 +25,20 @@ try {
     [0, ...rates],
   );
   assert.equal(
-    await page.locator("footer a").getAttribute("href"),
+    await page.getByRole("link", { name: /GitHub/ }).getAttribute("href"),
     "https://github.com/tombzr/timegrapher",
+  );
+  await page.setViewportSize({ width: 375, height: 812 });
+  const support = page.getByRole("link", { name: /Buy me a coffee/ });
+  assert.equal(
+    await support.getAttribute("href"),
+    "https://buymeacoffee.com/tombzr",
+  );
+  assert.ok(await support.isVisible());
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
   );
   await page.selectOption("#bph", "21600");
   assert.equal(

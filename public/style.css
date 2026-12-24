@@ -375,9 +375,15 @@ dialog form {
   height: auto;
   margin-right: 8px;
 }
-@media (max-width: 530px) {
+@media (max-width: 680px) {
   footer span:first-child {
-    width: 100%;
+    order: -2;
+    flex: 1 0 65%;
+  }
+  footer span:last-child {
+    order: -1;
+    flex-basis: 30%;
+    justify-content: flex-end;
   }
   #install {
     margin-left: 0;
