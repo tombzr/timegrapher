@@ -73,7 +73,7 @@ async function devices() {
 devices().catch(() => {});
 function persist() {
   for (const k of fields) prefs[k] = $(k).value;
-  write("settings", prefs);
+  if (prefs.remember) write("settings", prefs);
 }
 function draw() {
   const w = canvas.clientWidth,
@@ -231,10 +231,12 @@ $("settings").onclick = () => {
  <label>Lift angle (°)<input type="number" id="degrees" min="20" max="80" step=".1" required></label>
  <label class="wide">Rate correction (s/day)<input type="number" id="offset" min="-120" max="120" step=".1" required></label>
  <small class="wide">Added to every rate on this browser. Use a verified reference clock to calibrate. Reset to 0 when changing devices.</small>
+ <label class="wide"><input type="checkbox" id="remember">Remember settings on this device between visits</label>
  <button class="primary wide">Apply settings</button></form>`,
   );
   for (const name of Object.keys(presets))
     $("preset").add(new Option(name, name));
+  $("remember").checked = !!prefs.remember;
   $("offset").value = prefs.offset;
   $("preset").onchange = () => {
     const p = presets[$("preset").value];
@@ -248,6 +250,14 @@ $("settings").onclick = () => {
     $("bph").value = $("speed").value;
     $("angle").value = $("degrees").value;
     prefs.offset = +$("offset").value;
+    prefs.remember = $("remember").checked;
+    if (!prefs.remember) {
+      try {
+        localStorage.removeItem("settings");
+      } catch {
+        alert("Unable to remove settings. Clear site data in your browser.");
+      }
+    }
     if (name) {
       presets = {
         ...presets,
@@ -384,3 +394,14 @@ $("install").onclick = async () => {
   );
 };
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+
+$("privacy").onclick = () =>
+  modal(
+    "Privacy & storage",
+    `
+<p><b>Microphone.</b> When you start measuring, your browser processes sound on this device. Timegrapher never uploads or saves audio. Stop measuring to release the microphone. You can revoke permission in your browser’s site settings.</p>
+<p><b>On this device.</b> The browser caches app files for offline use. Saved presets and readings, including microphone labels, reference values and notes, stay in this browser. Setup lets you choose whether to remember settings between visits. Anyone using this browser profile may see saved data.</p>
+<p>Delete readings in History or clear site data to remove all local storage and offline files. Exported files remain wherever you saved them.</p>
+<p><b>Online requests.</b> This app sets no cookies and uses no analytics or advertising. Railway and its network providers process technical details such as IP addresses, timestamps and requested paths to deliver and secure the service. Requests may be logged and processed outside the UK. Log availability depends on <a href="https://docs.railway.com/observability/logs" target="_blank" rel="noreferrer">Railway’s retention policy</a>.</p>
+<p>Following an external link opens another site with its own privacy practices.</p>`,
+  );

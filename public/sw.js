@@ -1,4 +1,4 @@
-const cacheName = "timegrapher-1";
+const cacheName = "timegrapher-2";
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches
