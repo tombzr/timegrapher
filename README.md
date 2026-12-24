@@ -30,3 +30,7 @@ bash smoke.sh
 ```
 
 The browser test uses a temporary Chrome profile and a simulated microphone.
+
+## Licence
+
+Released under the [MIT Licence](LICENSE).
